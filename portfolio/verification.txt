@@ -1,0 +1,21 @@
+$ python portfolio/order_handoff.py
+[
+  {
+    "action": "reply",
+    "status": "shipped"
+  },
+  {
+    "action": "ignore"
+  },
+  {
+    "action": "reply",
+    "status": "not available"
+  },
+  {
+    "action": "handoff",
+    "conversation": 1
+  },
+  {
+    "action": "ignore"
+  }
+]
