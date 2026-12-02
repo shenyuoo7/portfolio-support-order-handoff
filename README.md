@@ -2,22 +2,23 @@
 
 接收 Chatwoot 访客消息，依据客户身份查询订单，输出回复或转人工动作。自动回复与人工接管共用会话标识，便于客服人员在原会话内继续处理异常订单。
 
-**[查看核心源码 · `order_handoff.py`](order_handoff.py)**
+## 系统源码
 
-## 快速运行
+系统采用 [chatwoot](https://github.com/chatwoot/chatwoot/tree/b0d70aa345480cf0794245c187e87cc8e50bb7de) 的源码快照，点击下列目录或文件即可查看实现。
 
-在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+- [服务接口](app/controllers)
+- [客服工作台](app/javascript)
+- [会话数据模型](db)
 
-```sh
-python order_handoff.py
-```
+[原工程构建与运行说明](README.upstream.md)
 
-## 验证范围
+## 本仓库扩展
 
-离线回放 5 条消息，本人查单返回已发货，重复投递被忽略，另一联系人查同一单只得到不可用。模拟超时返回转人工，该会话下一条来信被忽略。
+**[查看核心源码 · `order_handoff.py`](project-extensions/portfolio-support-order-handoff/order_handoff.py)**
 
-[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
+[扩展说明、输入样例及运行步骤](project-extensions/portfolio-support-order-handoff/README.md)。运行其中命令前，将当前目录切换到 `project-extensions/portfolio-support-order-handoff`。
 
-## 接口与来源
+本快照收录社区版可再分发目录；企业授权目录另行授权。
 
-接口或数据格式参考 chatwoot。[来源与对应版本](UPSTREAM.md)
+原工程的 GitHub Actions 配置保存在 `.github/upstream-workflows/`，可在本地查阅。
+
