@@ -2,7 +2,7 @@
 
 Send normalized, trusted Chatwoot webhook payloads to route() after authenticating their origin. The fixture uses a scoped order lookup and process-local deduplication. Actions are returned to the caller without making Chatwoot API writes.
 
-Run from the repository root: `python portfolio/order_handoff.py`
+Run from the repository root: `python order_handoff.py`
 
 Upstream: https://github.com/chatwoot/chatwoot
 
