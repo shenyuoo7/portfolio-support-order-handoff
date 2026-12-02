@@ -1,24 +1,24 @@
 # 电商客服订单查询与人工接管系统
 
-接收 Chatwoot 访客消息，依据客户身份查询订单，输出回复或转人工动作。自动回复与人工接管共用会话标识，便于客服人员在原会话内继续处理异常订单。
+客服收到查单消息后，需要先确认订单归属，再决定回复内容。这里用离线会话事件演示三种处理结果，分别是返回订单状态、忽略重复消息、查询超时后交给人工。示例返回待执行的动作，方便核对路由逻辑。
 
-## 系统源码
+## 回放查单消息与人工接管
 
-系统采用 [chatwoot](https://github.com/chatwoot/chatwoot/tree/b0d70aa345480cf0794245c187e87cc8e50bb7de) 的源码快照，点击下列目录或文件即可查看实现。
+运行环境为 Python 3.11 或更高版本。
 
-- [服务接口](app/controllers)
-- [客服工作台](app/javascript)
-- [会话数据模型](db)
+```sh
+cd project-extensions/portfolio-support-order-handoff
+python order_handoff.py
+```
 
-[原工程构建与运行说明](README.upstream.md)
+离线回放 5 条消息，本人查单返回已发货，重复投递被忽略，另一联系人查同一单只得到不可用。模拟超时返回转人工，该会话下一条来信被忽略。
 
-## 本仓库扩展
+## 实现与文档
 
-**[查看核心源码 · `order_handoff.py`](project-extensions/portfolio-support-order-handoff/order_handoff.py)**
+- [查看核心源码 · order_handoff.py](project-extensions/portfolio-support-order-handoff/order_handoff.py)
+- [服务接口](app/controllers) · [客服工作台](app/javascript) · [会话数据模型](db)
+- [接口、输入格式与示例](project-extensions/portfolio-support-order-handoff/IMPLEMENTATION.md)
 
-[扩展说明、输入样例及运行步骤](project-extensions/portfolio-support-order-handoff/README.md)。运行其中命令前，将当前目录切换到 `project-extensions/portfolio-support-order-handoff`。
+## 开源组件与许可
 
-本快照收录社区版可再分发目录；企业授权目录另行授权。
-
-原工程的 GitHub Actions 配置保存在 `.github/upstream-workflows/`，可在本地查阅。
-
+Chatwoot 提供客服会话与消息接口。此处收录社区版代码。 [Chatwoot 固定版本](https://github.com/chatwoot/chatwoot/tree/b0d70aa345480cf0794245c187e87cc8e50bb7de) · [构建文档](README.upstream.md) · [许可说明](LICENSE)
