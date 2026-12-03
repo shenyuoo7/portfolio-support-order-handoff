@@ -1,20 +1,23 @@
-# 电商客服订单查询与人工接管系统
+# 电商查单客服与人工接管
 
-客服收到查单消息后，需要先确认订单归属，再决定回复内容。这里用离线会话事件演示三种处理结果，分别是返回订单状态、忽略重复消息、查询超时后交给人工。示例返回待执行的动作，方便核对路由逻辑。
+访客在客服会话内询问发货状态时，订单号还需要和当前客户对应。Chatwoot 提供收件箱、会话和消息事件。本项目的路由器读取已由调用方验证来源的访客来信，用联系人对应的客户身份查单，返回回复、忽略或转人工动作。交付人员可用这些动作核对机器人何时应当让坐席接手。
 
-## 回放查单消息与人工接管
+## 两名顾客的五次消息回放
 
-运行环境为 Python 3.11 或更高版本。
+| 来信 | 预期动作 |
+| --- | --- |
+| Alice 在会话 1 发送 `ORDER ORD1` | 回复 `shipped` |
+| 同一会话再次收到相同消息号 | `ignore` |
+| Bob 在自己的会话中查 `ORD1` | 回复 `not available` |
+| Alice 发送 `ORDER DELAY`，模拟查询超时 | `handoff`，会话号为 `1` |
+| Alice 接着再查 `ORD1` | `ignore`，会话已转人工 |
+
+路由器只处理联系人发送的公开入站消息，以会话号和消息号一同去重。订单查询同时使用客户标识和订单号，因此 Bob 的查询不会得到 Alice 的发货状态。来信无法识别、联系人无客户映射或查询超时时，路由器会记下已移交的会话号。去重及接管状态保存在当前进程，线上发送回复和分配坐席由调用方执行。
+
+## 本地核对动作序列
+
+在仓库根目录使用 Python 3.11 或更高版本运行。示例使用内存订单表，按上表逐次向同一个路由器提交事件，断言五个返回对象后打印 JSON 动作清单。
 
 ```sh
-cd project-extensions/portfolio-support-order-handoff
-python order_handoff.py
+python project-extensions/portfolio-support-order-handoff/order_handoff.py
 ```
-
-离线回放 5 条消息，本人查单返回已发货，重复投递被忽略，另一联系人查同一单只得到不可用。模拟超时返回转人工，该会话下一条来信被忽略。
-
-## 实现与文档
-
-- [查看核心源码 · order_handoff.py](project-extensions/portfolio-support-order-handoff/order_handoff.py)
-- [服务接口](app/controllers) · [客服工作台](app/javascript) · [会话数据模型](db)
-- [接口、输入格式与示例](project-extensions/portfolio-support-order-handoff/IMPLEMENTATION.md) · [Chatwoot 工程文档](README.upstream.md)
