@@ -17,8 +17,4 @@ python order_handoff.py
 
 - [查看核心源码 · order_handoff.py](project-extensions/portfolio-support-order-handoff/order_handoff.py)
 - [服务接口](app/controllers) · [客服工作台](app/javascript) · [会话数据模型](db)
-- [接口、输入格式与示例](project-extensions/portfolio-support-order-handoff/IMPLEMENTATION.md)
-
-## 开源组件与许可
-
-Chatwoot 提供客服会话与消息接口。此处收录社区版代码。 [Chatwoot 固定版本](https://github.com/chatwoot/chatwoot/tree/b0d70aa345480cf0794245c187e87cc8e50bb7de) · [构建文档](README.upstream.md) · [许可说明](LICENSE)
+- [接口、输入格式与示例](project-extensions/portfolio-support-order-handoff/IMPLEMENTATION.md) · [Chatwoot 工程文档](README.upstream.md)
